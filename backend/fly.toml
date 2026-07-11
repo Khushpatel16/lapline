@@ -1,0 +1,30 @@
+# Fly.io alternative to render.yaml. Deploy with: fly launch --no-deploy && fly deploy
+# A Fly volume keeps the FastF1 cache warm across restarts.
+app = "lapline-api"
+primary_region = "iad"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  LAPLINE_CACHE_DIR = "/data"
+  LAPLINE_PREWARM_ENABLED = "true"
+  LAPLINE_PREWARM_RECENT_RACES = "2"
+  PORT = "8000"
+
+[[mounts]]
+  source = "fastf1_cache"
+  destination = "/data"
+
+[http_service]
+  internal_port = 8000
+  force_https = true
+  auto_stop_machines = "suspend"
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [http_service.checks]
+    [http_service.checks.health]
+      path = "/api/health"
+      interval = "30s"
+      timeout = "5s"
