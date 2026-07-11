@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.coverage
+htmlcov/
+*.egg-info/
+
+# Caches (FastF1 raw cache + computed-response cache)
+.cache/
+backend/.cache/
+/data/
+.data/
+
+# Node / frontend
+node_modules/
+frontend/dist/
+frontend/.vite/
+frontend/coverage/
+
+# Env / secrets
+.env
+.env.*
+!.env.example
+frontend/.env
+frontend/.env.*
+!frontend/.env.example
+backend/.env
+backend/.env.*
+!backend/.env.example
+*.local
+
+# Editor / OS / local agent tooling
+.DS_Store
+.idea/
+.vscode/
+*.swp
+.claude/
+.cursor/
