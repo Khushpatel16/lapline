@@ -1,0 +1,28 @@
+# Render blueprint for the Lapline backend.
+# Deploy: push to GitHub, then "New > Blueprint" in Render and point at this repo.
+# The persistent disk keeps the FastF1 cache warm across restarts/deploys.
+services:
+  - type: web
+    name: lapline-api
+    runtime: docker
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    plan: starter # free has no persistent disk; starter needed for the volume
+    healthCheckPath: /api/health
+    envVars:
+      - key: LAPLINE_CACHE_DIR
+        value: /data
+      - key: LAPLINE_PREWARM_ENABLED
+        value: "true"
+      - key: LAPLINE_PREWARM_RECENT_RACES
+        value: "2"
+      - key: LAPLINE_CORS_ORIGINS
+        # IMPORTANT: replace with your Vercel origin before sharing publicly, e.g.
+        # https://lapline.vercel.app
+        value: "*"
+      - key: LAPLINE_OPENF1_API_KEY
+        sync: false
+    disk:
+      name: fastf1-cache
+      mountPath: /data
+      sizeGB: 2
