@@ -4,6 +4,9 @@
 
 Lapline is a live-ready, replayable race-decision system for Formula racing fans. It turns public timing and telemetry into explainable strategy windows: what changed, which decision matters next, where a car would rejoin after a stop, and what the alternate branch looks like.
 
+**Live demo:** [https://lapline-three.vercel.app](https://lapline-three.vercel.app)  
+**API:** [https://api-production-8ac6.up.railway.app](https://api-production-8ac6.up.railway.app) · [docs](https://api-production-8ac6.up.railway.app/docs)
+
 It is unofficial and is not affiliated with Formula 1, the FIA, or any team.
 
 ## Why this exists
